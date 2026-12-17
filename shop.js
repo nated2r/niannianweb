@@ -413,18 +413,17 @@
     renderLottery();
   }
 
-  /* 雙11活動：每滿 $1,111 送 1 張抽獎券（滿 $2,222 送 2 張，以此類推），以折扣後金額計算 */
-  const LOTTERY_STEP = 1111;
-  function lotteryTickets(total) { return Math.floor(total / LOTTERY_STEP); }
+  /* 聖誕活動：消費累積滿 $3,000，即可用 $12 參加高端餐試吃包抽抽樂（人人有獎），以折扣後金額計算 */
+  const LOTTERY_THRESHOLD = 3000;
+  const LOTTERY_FEE = 12;
+  function lotteryQualified(total) { return total >= LOTTERY_THRESHOLD; }
   function renderLottery() {
     const box = document.getElementById('cartLottery');
     if (!box) return;
     const total = cartTotal();
-    const n = lotteryTickets(total);
-    const gap = (n + 1) * LOTTERY_STEP - total;
-    box.innerHTML = n === 0
-      ? `🎟️ 雙11抽獎券：再 <strong>${money(gap)}</strong> 就可以拿到第 1 張囉！`
-      : `🎟️ 雙11抽獎券：目前可得 <strong>${n} 張</strong>，再 <strong>${money(gap)}</strong> 可多 1 張！`;
+    box.innerHTML = lotteryQualified(total)
+      ? `🎁 聖誕抽抽樂：<strong>已達標</strong>，可用 ${money(LOTTERY_FEE)} 參加高端餐試吃包抽抽樂（人人有獎）！`
+      : `🎁 聖誕抽抽樂：再 <strong>${money(LOTTERY_THRESHOLD - total)}</strong> 就可以用 ${money(LOTTERY_FEE)} 參加高端餐試吃包抽抽樂囉！`;
   }
 
   function openCart() {
@@ -475,7 +474,7 @@
     });
     lines.push('');
     lines.push(`商品合計：${money(cartTotal())}（方案價已含運費）`);
-    lines.push(`雙11抽獎券：${lotteryTickets(cartTotal())} 張`);
+    lines.push(`聖誕抽抽樂（$${LOTTERY_FEE}參加）：${lotteryQualified(cartTotal()) ? '已達滿$' + LOTTERY_THRESHOLD + '門檻' : '未達門檻'}`);
     lines.push(couponClaimed
       ? `折扣碼：${CHECKOUT.couponCode || ''}（已套用折扣價）`
       : `折扣碼：${CHECKOUT.couponCode || ''}（尚未套用，請依折扣碼折抵）`);

@@ -34,8 +34,8 @@
 ├── README.md                    # 專案介紹文件
 └── images/                      # 高畫質品牌與商品圖庫
     ├── brand_logo.png           # 逸安國際商行商標
-    ├── event_banner_home.png    # 首頁橫版雙11活動橫幅
-    ├── event_poster_shop.jpg    # 開團區直版雙11促銷海報
+    ├── event_christmas.webp     # 首頁與開團區共用的聖誕活動海報
+    ├── event_poster_shop.jpg    # (舊) 雙11海報，已停用
     └── products/                # 6 款開團好物官方商品圖
 ```
 

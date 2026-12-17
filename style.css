@@ -2087,3 +2087,23 @@ button.groupbuy-card:hover { box-shadow: 0 0 0 1.5px rgba(217, 138, 75, 0.7), 0 
 /* 按鈕拉長：填滿名字右邊的空白 */
 .hero-card .hero-text { justify-content: flex-start; gap: 14px; }
 .hero-links { flex: 1 1 98px; width: auto; min-width: 98px; }
+
+
+/* 跟團須知：下單後截圖私訊黏黏麻提醒 */
+.shop-notice-section { display: flex; flex-direction: column; gap: 10px; }
+.shop-dm-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #FFF3D6;
+  border: 2px solid #F2B8A2;
+  border-radius: var(--radius-md);
+  color: var(--brand-mocha);
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+.shop-dm-icon { font-size: 1.8rem; line-height: 1; }
+.shop-dm-text { display: flex; flex-direction: column; gap: 3px; }
+.shop-dm-text strong { font-size: 1.02rem; font-weight: 800; line-height: 1.35; }
+.shop-dm-text small { font-size: 0.8rem; opacity: 0.8; }
